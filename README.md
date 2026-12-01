@@ -55,3 +55,6 @@ This writes `data/golden_with_text.jsonl`, which is git-ignored. To regenerate t
 - **Almost all English.** The sample filter kept mostly-ASCII tweets (a few, such as one Spanish ticket, slipped through). Accuracy in other languages is not measured.
 - **One labeller.** All labels are my own judgement; a self-agreement check is still to do.
 - **Multi-company data.** Tickets come from many brands (phones, streaming, airlines, delivery). The categories are company-agnostic, so this tests whether triage generalises; it is not tuned to one company.
+
+## Related
+- [GenAi-Experiments](https://github.com/UmaArasi-K/GenAi-Experiments): the small structured-output and streaming experiments this project grew out of.
