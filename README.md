@@ -43,7 +43,7 @@ The file holds **tweet IDs and labels only, no tweet text.** To rebuild the text
 python scripts/attach_text.py --twcs path/to/twcs.csv
 ```
 
-This writes `data/golden_with_text.jsonl`, which is git-ignored. To regenerate the label file from the labelling CSVs, use `scripts/build_golden.py`.
+This writes `data/golden_with_text.jsonl`, which is git-ignored. To regenerate the label file from the labelling CSVs, use `scripts/build_golden.py`. The full labelling rules are in [docs/labelling-guide.md](docs/labelling-guide.md); sampling and the split are reproducible with `scripts/sample_tweets.py` and `scripts/split_dev_test.py` (these two need `pandas`).
 
 ## Data and licences
 - **Code:** MIT (see `LICENSE`).
@@ -52,6 +52,6 @@ This writes `data/golden_with_text.jsonl`, which is git-ignored. To regenerate t
 ## Limitations
 - **Small set.** On the 77-ticket test split, an accuracy figure has a margin of roughly ±8 to 9 points (95%), so small differences between prompts are noise.
 - **Not the real topic mix.** Sampling picked rows per topic, so the class balance does not reflect real ticket volumes.
-- **English only.** The sample filter kept mostly-English tweets. Other languages are untested for accuracy.
+- **Almost all English.** The sample filter kept mostly-ASCII tweets (a few, such as one Spanish ticket, slipped through). Accuracy in other languages is not measured.
 - **One labeller.** All labels are my own judgement; a self-agreement check is still to do.
 - **Multi-company data.** Tickets come from many brands (phones, streaming, airlines, delivery). The categories are company-agnostic, so this tests whether triage generalises; it is not tuned to one company.

@@ -16,6 +16,14 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 MENTION = re.compile(r"@\w+")
+URL = re.compile(r"https?://\S+")
+
+
+def clean(text: str) -> str:
+    """Same cleaning as scripts/sample_tweets.py, so text matches what was labelled."""
+    text = URL.sub("<url>", text)
+    text = MENTION.sub("@user", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def main() -> None:
@@ -30,7 +38,7 @@ def main() -> None:
     with open(args.twcs, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["tweet_id"] in wanted:
-                text[r["tweet_id"]] = MENTION.sub("@user", r["text"])
+                text[r["tweet_id"]] = clean(r["text"])
 
     missing = wanted - text.keys()
     out = DATA / "golden_with_text.jsonl"

@@ -7,13 +7,18 @@ import pytest
 
 from support_copilot.schemas import Topic, Urgency
 
-GOLDEN = Path(__file__).resolve().parent.parent / "data" / "golden_tickets.jsonl"
+ROOT = Path(__file__).resolve().parent.parent
+GOLDEN = ROOT / "data" / "golden_tickets.jsonl"
 FIELDS = {"tweet_id", "topic", "urgency", "multi_issue", "split"}
 
 
 @pytest.fixture(scope="module")
 def rows() -> list[dict]:
-    return [json.loads(line) for line in GOLDEN.read_text(encoding="utf-8").splitlines() if line]
+    return [
+        json.loads(line)
+        for line in
+        GOLDEN.read_text(encoding="utf-8").splitlines()
+        if line]
 
 
 def test_fields_exact_and_no_text(rows):
