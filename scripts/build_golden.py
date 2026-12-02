@@ -16,7 +16,12 @@ OUT = Path(__file__).resolve().parent.parent / "data" / "golden_tickets.jsonl"
 
 
 def read_ids(path: str) -> set[str]:
-    return {line.strip() for line in open(path, encoding="utf-8") if line.strip()}
+    return {
+        line.strip()
+        for line in
+        open(path, encoding="utf-8")
+        if line.strip()
+        }
 
 
 def main() -> None:
