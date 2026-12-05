@@ -19,3 +19,5 @@ venv/
 chroma_db/
 # Golden set with tweet text (never commit)
 data/golden_with_text.jsonl
+# Eval results with model summaries (paraphrase tweets: never commit)
+eval_results/*_local.json
