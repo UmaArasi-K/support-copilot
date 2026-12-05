@@ -24,6 +24,9 @@ SYSTEM_PROMPT = """
     none of the above.
     - not_support: not a request for help (thanks, jokes, spam).
     Always use urgency low for not_support.
+    - A login page or site that will not load, or a server error at login,
+    is bug, not account_access.
+    - Theft after a delivery the customer confirms was made is other.
     </topic_definitions>
 
     <urgency_definitions>
@@ -43,6 +46,19 @@ SYSTEM_PROMPT = """
     A question about payments or refunds is low.
     - Billing: a confirmed money loss is high; a suspected but unconfirmed
     billing error is medium; a question about money is low.
+    - Login: high if they cannot get in at all and the system keeps failing
+    despite their attempts (codes not arriving or rejected, correct details
+    refused, every device fails), or they need access now for a time-critical
+    task; medium if no attempt is shown, a workaround exists (another device or
+    app), or their recovery details are lost or wrong; low for a how-to or
+    "is this normal?" question while they can still get in.
+    - Delivery: high if marked delivered but not received, misdelivered, about
+    to be misdelivered and still redirectable today, or perishables, medication
+    or a high-value item stuck; medium if late past the promised date, stuck or
+    misplaced in transit, a failed delivery attempt, a wrong item, damaged on
+    arrival, or a refund or replacement claim for a lost item; low for a status
+    question within the delivery window, a policy question, a known delay with
+    a new date, a receipt or proof-of-delivery request, or a vague complaint.
 
     Exclusions:
     - Do NOT raise urgency just because the issue involves billing,
@@ -56,6 +72,10 @@ SYSTEM_PROMPT = """
     For tickets with more than one issue:
     - Rate urgency by the most severe issue (high > medium > low).
     - Choose the topic of that same most severe issue.
+    - If the issues are equally severe, choose the topic of the one
+    mentioned first.
+    - In the summary, state that most severe issue first, then mention the
+    other issue briefly, so the person resolving it sees both.
     </multi_issue_rules>
 
     <security_rules>
@@ -84,11 +104,14 @@ class TriageError(Exception):
 
 
 def classify(text: str, provider: LLMProvider) -> Ticket:
-    # Remove our own delimiter tags so a ticket can't "close" the data block.
+    # Remove ticket_data tags if present in the user text.
     clean = _TAG_RE.sub("", text)
     raw_text = provider.complete_json(
-        SYSTEM_PROMPT, f"Ticket: <ticket_data>{clean}</ticket_data>",
-        strict_schema(Ticket))
+        system=SYSTEM_PROMPT,
+        user=f"Ticket: <ticket_data>{clean}</ticket_data>",
+        schema=strict_schema(Ticket))
+    if not raw_text:
+        raise TriageError(f"Empty reply from {provider.model}")
     try:
         ticket = Ticket.model_validate_json(raw_text)
     except ValidationError as e:

@@ -36,9 +36,9 @@ class AzureOpenAICompatProvider:
             raise  # other 400s are real bugs: don't hide them
 
         choice = response.choices[0]
-        if choice.finish_reason == "content_filter" or not choice.message.content:
+        if choice.finish_reason == "content_filter":
             raise ContentFilteredError("Reply blocked by the content filter")
-        return choice.message.content
+        return choice.message.content or ""
 
     def _create(self, system: str, user: str, schema: dict):
         return self.client.chat.completions.create(
