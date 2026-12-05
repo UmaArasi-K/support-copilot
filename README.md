@@ -1,8 +1,10 @@
-# Support Copilot
+# Support Ticket Agent
 
-A GenAI support copilot that triages tickets, answers questions from help docs with citations, and escalates to a human when needed.
+A GenAI support ticket agent that triages tickets, answers questions from help docs with citations, and escalates to a human when needed.
 
-**Status:** in progress (Nov 2026). Triage (`support_copilot/triage.py`) works end to end against Azure OpenAI. The API, the RAG answers and the agent are next.
+**Status:** in progress (Dec 2026). Triage (`support_ticket_agent/triage.py`) works end to end against Azure OpenAI.
+
+Triage ✅ · RAG answers with citations 🚧 · LangGraph agent (routing between triage, doc search and escalation) 🚧
 
 ## Features
 - **Triage (done):** a ticket goes in, validated JSON comes out (`topic`, `urgency`, `summary`). Uses strict structured output, then Pydantic validation, and raises a clear error on invalid output.
@@ -17,7 +19,7 @@ python -m venv venv
 venv\Scripts\activate          # Windows (macOS/Linux: source venv/bin/activate)
 pip install -r requirements-dev.txt
 copy .env.example .env         # then fill in your Azure OpenAI endpoint, key, API version and deployment
-python -m support_copilot.triage   # classifies a few sample tickets
+python -m support_ticket_agent.triage   # classifies a few sample tickets
 python -m pytest                   # golden-set checks, no model calls
 ```
 

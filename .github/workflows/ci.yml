@@ -1,4 +1,4 @@
-name: Support Copilot CI
+name: Support Ticket Agent CI
 
 on:
   push:

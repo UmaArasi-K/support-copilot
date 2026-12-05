@@ -5,7 +5,7 @@ from typing import get_args
 
 import pytest
 
-from support_copilot.schemas import Topic, Urgency
+from support_ticket_agent.schemas import Topic, Urgency
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / "data" / "golden_tickets.jsonl"

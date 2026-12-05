@@ -5,9 +5,9 @@ from datetime import date
 from pathlib import Path
 from typing import get_args
 
-from support_copilot.schemas import Topic, Urgency, Ticket
-from support_copilot.triage import classify, TriageError
-from support_copilot.provider import ContentFilteredError
+from support_ticket_agent.schemas import Topic, Urgency, Ticket
+from support_ticket_agent.triage import classify, TriageError
+from support_ticket_agent.provider import ContentFilteredError
 
 from sklearn.metrics import classification_report, confusion_matrix
 
@@ -88,7 +88,7 @@ def get_values(rows, provider):
 
 def main():
     from dotenv import load_dotenv
-    from support_copilot.provider import AzureOpenAICompatProvider
+    from support_ticket_agent.provider import AzureOpenAICompatProvider
 
     args = parse_args()
     rows = load_rows(args.data, args.split)[:args.limit]
